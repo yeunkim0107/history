@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국사2 기말 대비</title>
+<meta name="claude:search" content="한국사2 현대사 시험 대비 퀴즈. 단답형 빈칸과 사건 순서 배열 문제를 난이도별로 풀고 오답을 다시 볼 수 있다. 토스 스타일의 깔끔한 모바일 화면.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f4f6;--card:#fff;--tx:#191f28;--sub:#6b7684;--line:#e5e8eb;--bl:#3182f6;--blb:#e8f3ff;--ok:#03b26c;--no:#f04452;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101013;--card:#1c1c20;--tx:#f2f4f6;--sub:#9e9ea4;--line:#33333a;--blb:#1b2b45}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101013;--card:#1c1c20;--tx:#f2f4f6;--sub:#9e9ea4;--line:#33333a;--blb:#1b2b45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",-apple-system,sans-serif;line-height:1.65;word-break:keep-all}
+main{max-width:520px;margin:auto;padding:24px 20px 48px}
+h1{font-size:26px;line-height:1.4;margin:8px 0 20px}
+h2{font-size:15px;color:var(--sub);margin:22px 0 8px;font-weight:700}
+.card{background:var(--card);border-radius:24px;padding:22px;margin-bottom:12px}
+.seg{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:18px}
+button{font:inherit;color:var(--tx);border:0;cursor:pointer;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--bl)}
+.seg button{flex:1;padding:10px 4px;border-radius:14px;color:var(--sub);font-weight:700}
+.seg .on{background:var(--blb);color:var(--bl)}
+.cta{display:block;width:100%;padding:16px;border-radius:16px;background:var(--bl);color:#fff;font-weight:700;font-size:17px;margin-top:12px}
+.weak{background:var(--blb);color:var(--bl)}
+.cta:disabled{opacity:.4}
+.q{font-size:18px;font-weight:500;white-space:pre-line}
+.q b{color:var(--bl);background:var(--blb);border-radius:8px;padding:1px 8px}
+input{width:100%;font:inherit;font-size:17px;color:var(--tx);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:18px;padding:15px;margin-top:8px;font-weight:500}
+.item i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);text-align:center;line-height:28px;font-style:normal;font-weight:800;font-size:14px}
+.item.on{border-color:var(--bl)}.item.on i{background:var(--bl);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:6px;margin:10px 0 18px}.bar div{height:100%;background:var(--bl);border-radius:6px}
+.top{display:flex;justify-content:space-between;color:var(--sub);font-size:14px}
+.ok{color:var(--ok)}.no{color:var(--no)}.sm{color:var(--sub);font-size:14px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const SHORT=`
+1|1944년 여운형이 국내에서 비밀리에 조직한 단체는 (가)이다.|조선건국동맹/건국동맹
+1|광복 직후 여운형 등이 조선 건국 동맹을 바탕으로 조직한 단체는 (가)이다.|조선건국준비위원회/건준
+1|광복 후 38도선 이남은 (가), 이북은 (나)이/가 관할하였다.|미국/미군/미군정;소련/소련군
+2|귀국한 이승만은 (가)을/를 결성하였고, 김구 등 임시 정부 요인은 (나)을/를 중심으로 활동하였다.|독립촉성중앙협의회;한국독립당
+1|1945년 12월 (가) 3국 외상 회의에서 임시 정부 수립, 미·소 공동 위원회 설치, 최대 5년의 (나) 방안이 결정되었다.|모스크바;신탁통치
+1|이승만은 1946년 (가)에서 남쪽만의 임시 정부 수립을 주장하였다.|정읍
+2|좌우 합작 위원회는 중도 좌파 (가)와/과 중도 우파 (나)이/가 주도하였다.|여운형;김규식
+2|좌우 합작 위원회는 1946년 10월 (가)을/를 발표하였다.|좌우합작7원칙/7원칙
+2|1947년 유엔 총회는 (가)에 따른 남북한 총선거를 결의하였다.|인구비례
+2|1948년 2월 유엔 (가)은/는 선거가 가능한 지역에서의 총선거를 결정하였다.|소총회
+2|김구는 「(가)에 읍고함」을 발표해 단독 정부 수립에 반대하였다.|삼천만동포/3천만동포
+1|1948년 5월 10일 총선거로 (가) 국회가 구성되었다.|제헌
+2|제헌 헌법은 (가) 중심제를 채택하고 대통령을 (나)에서 선출하도록 하였다.|대통령;국회
+3|5·10 총선거에서는 (가) 지역 2개 선거구의 선거가 제대로 치러지지 못해 (나)명의 국회의원이 선출되었다.|제주/제주도;198
+2|1948년 제주도 파견 명령을 받은 군부대 일부가 이를 거부하며 일으킨 사건은 (가) 10·19 사건이다.|여수순천/여순
+1|제헌 국회는 친일파 청산을 위해 (가)을/를 제정하고 (나)을/를 구성하였다.|반민족행위처벌법/반민법;반민족행위특별조사위원회/반민특위
+1|남한의 농지 개혁은 유상 매입, 유상 분배 방식이며 가구당 소유 상한은 (가)정보였다.|3
+2|북한의 토지 개혁은 (가)정보를 넘는 토지를 무상 (나)하여 무상 분배하였다.|5;몰수
+1|1950년 1월, 미국의 태평양 방위선에서 한국을 제외한 선언은 (가) 선언이다.|애치슨
+2|정전 협정은 군사 분계선에서 각기 (가)km씩 후퇴해 비무장 지대를 두고, 포로 문제는 (나) 송환 위원회를 두었다.|2;중립국
+1|1953년 10월 체결된 군사 동맹 조약은 (가)이다.|한미상호방위조약
+1|1952년 대통령 직선제를 담아 통과된 1차 개헌은 (가) 개헌이다.|발췌
+1|1954년 초대 대통령의 중임 제한을 없앤 개헌은 (가) 개헌이다.|사사오입
+1|평화 통일론을 내세운 (가)이/가 이끌던 (나)은/는 1958년 탄압을 받았다.|조봉암;진보당
+3|1959년 이승만 정부에 비판적이던 (가)이/가 폐간되었다.|경향신문
+1|1960년 4·19 혁명 이후 (가)을/를 수반으로 하는 과도 정부가 수립되었다.|허정
+2|3차 개헌은 (가) 책임제와 (나) 국회를 규정하였다.|내각;양원제
+1|장면 내각 때 대통령은 (가)이었다.|윤보선
+1|5·16 군사 정변 세력은 최고 통치 기구로 (가)을/를 설치하였다.|국가재건최고회의
+2|박정희 정부는 (가)-오히라 회담을 거쳐 1965년 (나)을/를 체결하였다.|김종필;한일협정/한일기본조약
+1|베트남 파병의 대가로 미국의 지원을 약속받은 문서는 (가)이다.|브라운각서
+2|1969년 아시아의 방위는 아시아가 책임져야 한다는 (가)이/가 발표되었다.|닉슨독트린
+1|1972년 7·4 남북 공동 성명은 자주, (가), (나)의 통일 3대 원칙을 밝혔다.|평화/평화통일;민족적대단결/민족대단결
+3|7·4 남북 공동 성명에 따라 설치된 기구는 (가)이다.|남북조절위원회
+1|유신 헌법에서 대통령은 (가)에서 선출되며 임기는 (나)년이었다.|통일주체국민회의;6
+2|유신 헌법이 대통령에게 부여해 국민의 기본권을 제한할 수 있게 한 권한은 (가)이다.|긴급조치권/긴급조치
+2|1970년 (가)은/는 근로 기준법 준수를 요구하며 분신하였다.|전태일
+2|1979년 (가) 무역 노동자의 농성 이후 신민당 총재 (나)이/가 국회의원에서 제명되었다.|YH/와이에이치;김영삼
+1|1979년 10월 부산과 마산에서 일어난 유신 반대 시위는 (가)이다.|부마민주항쟁/부마항쟁
+2|10·26 사태 때 박정희를 살해한 중앙정보부장은 (가)이다.|김재규
+1|1979년 12·12 군사 반란으로 권력을 장악한 세력은 (가)이다.|신군부
+2|신군부는 1980년 (가)을/를 조직하고 (나)을/를 설치해 인권을 유린하였다.|국가보위비상대책위원회/국보위;삼청교육대
+2|8차 개헌은 (가)에 의한 간선제와 (나)년 단임제를 규정하였다.|대통령선거인단;7
+3|전두환 정부는 (가)을/를 내려 언론 기사를 통제하였다.|보도지침
+1|1987년 1월 (가) 고문치사 사건이 일어났다.|박종철
+1|1987년 전두환의 (가) 조치에 맞서 (나) 국민운동 본부가 결성되었다.|4·13호헌/호헌;민주헌법쟁취
+1|1987년 노태우가 직선제 개헌을 약속한 선언은 (가)이다.|6·29민주화선언/6·29선언
+1|9차 개헌은 대통령 (가)제와 (나)년 단임을 규정하였다.|직선;5
+2|노태우 정부는 사회주의 국가와 수교하는 (가) 외교를 추진하였다.|북방
+2|1990년의 3당 합당으로 (가)이/가 창당되었다.|민주자유당/민자당
+1|1991년 남북한은 (가)에 동시 가입하고 (나)을/를 채택하였다.|유엔/국제연합/UN;남북기본합의서
+2|김영삼 정부는 1993년 (가)을/를 실시하고, 군대 내 사조직 (나)을/를 해체하였다.|금융실명제;하나회
+2|김영삼 정부는 '(가)' 운동으로 전두환, 노태우를 처벌하였다.|역사바로세우기
+1|1997년 외환 위기로 (가)의 구제 금융을 받았다.|IMF/국제통화기금
+1|김대중 정부의 대북 화해 협력 정책을 (가)정책이라 한다.|햇볕/대북화해협력
+1|2000년 최초의 남북 정상 회담 결과 (가)이/가 발표되었다.|6·15남북공동선언/6·15공동선언
+2|김대중 정부는 여성부를 신설하고 국가 (가) 위원회를 설치하였다.|인권
+2|'참여 정부'를 표방한 정부의 대통령은 (가)이다.|노무현
+2|2007년 2차 남북 정상 회담에서 (가) 남북 정상 선언이 발표되었다.|10·4
+2|2018년 남북 정상 회담에서 (가) 선언이 발표되었다.|판문점/4·27판문점
+2|1950년대 원조 경제 속에서 발달한 (가) 산업은 밀가루, 설탕, (나)을/를 말한다.|삼백;면화/면방직/면직물/면
+2|1980년대 중후반 저유가, 저금리, 저(가)의 (나) 호황을 누렸다.|달러;3저/삼저
+3|3·15 부정 선거 후 4차 개헌은 부정 선거 관련자를 처벌하기 위한 (가) 입법의 근거를 마련하였다.|소급
+3|1972년 정부는 (가) 조치로 기업의 사채 상환을 동결하였다.|8·3
+3|1971년 서울에서 강제 이주한 주민들이 생존권을 요구한 (가) 사건이 일어났다.|광주대단지
+2|1976년 재야 인사들은 명동 성당에서 (가)을/를 발표해 유신에 저항하였다.|3·1민주구국선언
+2|1975년 사형이 집행된 (가) 사건은 2007년 재심에서 무죄가 선고되었다.|2차인혁당/인민혁명당재건위/인혁당
+4|조선 건국 준비 위원회는 질서 유지를 위해 (가)을/를 조직하였다.|치안대
+4|제1차 미·소 공동 위원회는 서울 (가)에서 열렸다.|덕수궁
+4|1946년 북조선 임시 인민 위원회의 위원장은 (가)이었다.|김일성
+4|좌우 합작 7원칙은 토지를 몰수, 유조건 몰수, (가) 등으로 확보해 농민에게 (나) 분배하도록 하였다.|체감매상;무상
+4|제헌 국회 정원 300석 중 38도선 이남에 (가)석, 이북에 (나)석을 배정하였다.|200;100
+4|5·10 총선거에서 가장 많은 당선자를 낸 것은 (가)이고, 정당·단체 중에서는 (나)이/가 가장 많았다.|무소속;대한독립촉성국민회/독촉국민회
+4|1949년 반민특위 소속 일부 의원이 공산당과 내통했다는 혐의로 구속된 사건은 (가) 사건이다.|국회프락치/프락치
+4|1954년 9월 21일 (가)의 통행금지가 해제되었다.|한라산
+4|1956년 대선에서 '못 살겠다 갈아 보자'를 내건 민주당 대통령 후보는 (가)이고, 부통령에는 (나)이/가 당선되었다.|신익희;장면
+4|1958년 12월 여당이 국가 보안법 개정안을 강행 처리한 사건을 (가) 파동이라 한다.|2·4/이사
+4|1959년 시행 국가 보안법에서 '헌법상 기관'은 (가), 국회 의장, 대법원장을 말한다.|대통령
+4|1960년 3·15 부정 선거로 부통령에 당선되었다고 발표된 자유당 후보는 (가)이다.|이기붕
+4|1960년 3월 8일 민주 의거가 일어난 도시는 (가)이다.|대전
+4|유신 헌법에서는 대통령의 추천으로 국회의원 정수의 (가)을/를 (나)에서 선출하였다.|1/3/3분의1/삼분의일;통일주체국민회의
+4|1973년 장준하 등은 유신에 맞서 개헌 청원 (가)만인 서명 운동을 전개하였다.|100/백
+4|전태일 분신 이후 (가) 노동조합이 결성되었다.|청계피복
+4|1970년 서울에서 부실 공사로 (가) 아파트가 붕괴하였다.|와우
+4|1978년 여성 노동자들이 노조 탄압에 맞선 (가) 사건이 일어났다.|동일방직
+4|1970년대 후반 농협의 수매 약속 불이행에 농민이 저항한 것은 (가) 고구마 사건이다.|함평
+4|1987년 박종철 고문치사 사건의 은폐를 폭로한 단체는 천주교 (가)이다.|정의구현사제단/정의구현전국사제단
+4|1996년 북한 잠수함 무장 간첩이 (가)에 침투하였다.|강릉
+4|5·18 민주화 운동 기록물은 (가)년에 유네스코 세계 기록 유산에 등재되었다.|2011
+4|4·19 혁명 기록물은 (가)년에 유네스코 세계 기록 유산에 등재되었다.|2023
+4|조봉암은 (가)년 재심에서 간첩 혐의 무죄를 선고받았다.|2011
+4|부·마 민주 항쟁은 (가)년에 국가 기념일로 지정되었다.|2019
+4|4·3 희생자 추념일은 (가)년에 국가 기념일로 지정되었다.|2014
+`.trim().split('\n').map((l,i)=>{const[v,q,a]=l.split('|');return{t:'s',id:'s'+i,v:+v,q,a:a.split(';')}});
+const EV=`19440810 조선 건국 동맹 결성;19450815 8·15 광복;19450906 조선 인민 공화국 수립 선포;19451016 이승만 귀국;19451123 김구 귀국;19451216 모스크바 3국 외상 회의;19460208 북조선 임시 인민 위원회 조직;19460320 제1차 미·소 공동 위원회;19460603 이승만 정읍 발언;19460725 좌우 합작 위원회 결성;19461007 좌우 합작 7원칙 발표;19470301 제주 3·1절 발포 사건;19470521 제2차 미·소 공동 위원회;19470719 여운형 암살;19471114 유엔 총회, 남북한 총선거 결의;19480108 유엔 한국 임시 위원단 내한;19480226 유엔 소총회 결의;19480403 제주 4·3 사건;19480419 남북 협상;19480510 5·10 총선거;19480717 제헌 헌법 공포;19480815 대한민국 정부 수립;19480909 북한 정권 수립;19480922 반민족 행위 처벌법 제정;19481019 여수·순천 10·19 사건;19481201 국가 보안법 제정;19481212 유엔 총회, 대한민국 정부 승인;19490621 농지 개혁법 제정;19500112 애치슨 선언;19500530 제2대 국회의원 선거;19500625 6·25 전쟁 발발;19500915 인천 상륙 작전;19501019 중국군 참전;19510104 1·4 후퇴;19520707 발췌 개헌;19530618 반공 포로 석방;19530727 정전 협정 체결;19531001 한·미 상호 방위 조약 체결;19541129 사사오입 개헌;19560515 제3대 대통령 선거;19580113 진보당 사건;19590731 조봉암 사형;19600228 2·28 민주 운동;19600315 3·15 부정 선거;19600411 김주열 시신 발견;19600419 4·19 혁명;19600425 대학 교수단 시국 선언;19600426 이승만 하야 성명;19600615 3차 개헌;19601129 4차 개헌;19610516 5·16 군사 정변;19621226 5차 개헌;19631015 제5대 대통령 선거;19640603 6·3 시위;19650622 한·일 협정 체결;19660307 브라운 각서;19680121 북한의 청와대 습격 시도;19690725 닉슨 독트린;19691021 3선 개헌;19700707 경부 고속 도로 개통;19701113 전태일 분신;19710427 제7대 대통령 선거;19710810 광주 대단지 사건;19720704 7·4 남북 공동 성명;19720803 8·3 조치;19721017 10월 유신;19730808 김대중 납치 사건;19740108 긴급 조치 1호;19750409 2차 인혁당 사건 사형 집행;19760301 3·1 민주 구국 선언;19781212 제10대 국회의원 선거;19790809 YH 무역 사건;19791016 부·마 민주 항쟁;19791026 10·26 사태;19791212 12·12 군사 반란;19800517 비상계엄 전국 확대;19800518 5·18 민주화 운동;19800531 국보위 설치;19801027 8차 개헌;19820318 부산 미국 문화원 방화;19850212 신한 민주당 총선 돌풍;19870114 박종철 고문치사;19870413 4·13 호헌 조치;19870609 이한열 최루탄 피격;19870610 6·10 국민 대회;19870629 6·29 민주화 선언;19871029 9차 개헌;19871216 제13대 대통령 선거;19880426 여소 야대 총선;19880917 서울 올림픽;19900122 3당 합당 선언;19910917 남북한 유엔 동시 가입;19911213 남북 기본 합의서 채택;19911231 한반도 비핵화 공동 선언 채택;19930312 북한 NPT 탈퇴 선언;19930812 금융 실명제;19950627 전국 동시 지방 선거;19961212 OECD 가입;19971121 IMF 구제 금융 신청;19971218 제15대 대통령 선거;19980616 정주영 소 떼 방북;19990615 제1연평 해전;19991216 제주 4·3 특별법 국회 통과;20000615 6·15 남북 공동 선언;20010823 IMF 차입금 상환 완료;20020629 제2연평 해전;20030630 개성 공단 착공;20040312 대통령(노무현) 탄핵 소추;20071004 10·4 남북 정상 선언;20100326 천안함 피격;20101123 연평도 포격;20140416 세월호 참사;20160210 개성 공단 폐쇄;20170310 대통령(박근혜) 파면 결정;20180427 판문점 선언;20200616 남북 공동 연락 사무소 폭파`.split(';').map(s=>({d:+s.slice(0,8),n:s.slice(9)})).sort((a,b)=>a.d-b.d);
+const $=document.getElementById('app'),N=['','하','중','상','최상'];
+let mode='all',lv=0,cnt=20,set=[],i=0,score=0,wrong=[],pick=[];
+let saved=[];try{saved=JSON.parse(localStorage.getItem('hk-wrong'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('hk-wrong',JSON.stringify(saved))}catch(e){}};
+const rnd=n=>Math.random()*n|0,shuf=a=>{for(let k=a.length-1;k>0;k--){const j=rnd(k+1);[a[k],a[j]]=[a[j],a[k]]}return a};
+function order(v){
+ let idx;const n=v==4?6:v==3?5:4;
+ if(v==1){do{idx=shuf([...EV.keys()]).slice(0,n).sort((a,b)=>a-b)}while(idx.some((x,k)=>k&&x-idx[k-1]<10))}
+ else{const w=v==2?16:v==4?7:8,s=rnd(EV.length-w);idx=shuf([...Array(w).keys()]).slice(0,n).map(x=>x+s)}
+ const ev=idx.map(x=>EV[x]);return{t:'o',v,id:'o'+idx,ev:shuf([...ev]),ans:ev.sort((a,b)=>a.d-b.d)}
+}
+function home(){
+ const seg=(key,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${v==cur?'on':''}" aria-pressed="${v==cur}" onclick="${key}=${typeof v=='string'?`'${v}'`:v};home()">${l}</button>`).join('')}</div>`;
+ $.innerHTML=`<h1>한국사2 기말,<br>오늘 얼마나 풀어볼까요?</h1><h2>유형</h2>${seg('mode',mode,[['all','섞어서'],['s','단답형'],['o','순서 배열']])}<h2>난이도</h2>${seg('lv',lv,[[0,'전체'],[1,'하'],[2,'중'],[3,'상'],[4,'최상']])}<h2>문제 수</h2>${seg('cnt',cnt,[[10,'10'],[20,'20'],[40,'40'],[999,'최대']])}<button class="cta" onclick="start()">문제 풀기</button>${saved.length?`<button class="cta weak" onclick="run(shuf([...saved]))">오답 ${saved.length}개 다시 풀기</button>`:''}<p class="sm">단답형 ${SHORT.length}문항, 순서 배열은 사건 ${EV.length}개로 매번 새로 만들어요.</p>`;
+}
+function start(){
+ const s=shuf(SHORT.filter(q=>!lv||q.v==lv)),total=cnt==999?(mode=='s'?s.length:100):cnt;
+ const no=mode=='s'?0:mode=='o'?total:Math.max(total-s.length,Math.ceil(total/2));
+ run(shuf([...s.slice(0,total-no),...Array.from({length:no},()=>order(lv||1+rnd(4)))]));
+}
+function run(a){set=a;i=0;score=0;wrong=[];show()}
+function show(){
+ const q=set[i];pick=[];scrollTo(0,0);
+ $.innerHTML=`<div class="top"><button onclick="home()">그만하기</button><span>${i+1} / ${set.length}, 난이도 ${N[q.v]}</span></div><div class="bar"><div style="width:${i/set.length*100}%"></div></div>`+(q.t=='s'
+ ?`<div class="card q">${q.q.replace(/\((가|나)\)/g,'<b>($1)</b>')}</div>${q.a.map((_,k)=>`<input aria-label="${'가나'[k]}" placeholder="(${'가나'[k]}) 정답" autocomplete="off" onkeydown="if(event.key=='Enter'&&!event.isComposing)grade()">`).join('')}`
+ :`<div class="card q">일어난 순서대로 눌러 주세요.</div>${q.ev.map((e,k)=>`<button class="item" onclick="tap(${k})"><i></i>${e.n}</button>`).join('')}`)+`<div id="res"><button class="cta" id="go" onclick="grade()">정답 확인</button></div>`;
+ if(q.t=='o')document.getElementById('go').disabled=true;
+}
+function tap(k){
+ if(!document.getElementById('go'))return;
+ const p=pick.indexOf(k);p<0?pick.push(k):pick.splice(p,1);
+ document.querySelectorAll('.item').forEach((el,j)=>{const n=pick.indexOf(j);el.classList.toggle('on',n>=0);el.firstChild.textContent=n<0?'':n+1});
+ document.getElementById('go').disabled=pick.length<set[i].ev.length;
+}
+const norm=s=>s.toLowerCase().replace(/[\s·.ㆍ•,\-()]/g,'');
+function grade(){
+ if(!document.getElementById('go'))return;
+ const q=set[i];
+ const ok=q.t=='s'?[...document.querySelectorAll('input')].every((el,k)=>q.a[k].split('/').some(a=>norm(a)==norm(el.value))):pick.every((k,j)=>q.ev[k].d==q.ans[j].d);
+ const ans=q.t=='s'?q.a.map((a,k)=>`(${'가나'[k]}) ${a.split('/')[0]}`).join('<br>'):q.ans.map((e,k)=>{const d=''+e.d;return`${k+1}. ${e.n} <span class="sm">${d.slice(0,4)}.${+d.slice(4,6)}.</span>`}).join('<br>');
+ document.querySelectorAll('input').forEach(el=>el.disabled=true);
+ document.getElementById('res').innerHTML=`<div class="card" role="status" style="margin-top:12px"><b class="${ok?'ok':'no'}">${ok?'정답이에요':'아쉬워요'}</b><br>${ans}</div>${!ok&&q.t=='s'?'<button class="cta weak" onclick="next(true)">표현만 달라요, 맞게 처리</button>':''}<button class="cta" onclick="next(${ok})">다음</button>`;
+}
+function next(ok){
+ const q=set[i];saved=saved.filter(x=>x.id!=q.id);
+ if(ok)score++;else{wrong.push(q);saved.push(q)}
+ save();
+ if(++i<set.length)return show();
+ $.innerHTML=`<div class="card"><h1>${set.length}문제 중 ${score}개 맞혔어요</h1><p class="sm">${wrong.length?'틀린 문제는 오답에 담아 뒀어요.':'모두 맞혔어요.'}</p></div>${wrong.length?'<button class="cta" onclick="run(shuf([...wrong]))">틀린 문제 다시 풀기</button>':''}<button class="cta weak" onclick="home()">처음으로</button>`;
+}
+home();
+</script>
+</body>
+</html>
